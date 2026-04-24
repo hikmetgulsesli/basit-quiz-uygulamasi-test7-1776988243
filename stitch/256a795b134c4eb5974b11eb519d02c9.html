@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ana Sayfa - Quiz Uygulaması</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#703700",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-tint": "#494bd6",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed": "#301400",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdcc5",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#3e0022",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#904900",
+                        "on-secondary-container": "#600037",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c7c4d7",
+                        "on-surface-variant": "#464554",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#4648d4",
+                        "secondary-container": "#fd56a7",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffd9e4",
+                        "secondary": "#b4136d",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c0c1ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-container": "#b55d00",
+                        "secondary-fixed-dim": "#ffb0cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #4648d4 0%, #6063ee 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container pb-32">
+<!-- Ambient Background Elements -->
+<div class="fixed top-[-10%] left-[-10%] w-[50%] aspect-square rounded-full bg-primary-fixed opacity-30 blur-3xl -z-10 mix-blend-multiply"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[60%] aspect-square rounded-full bg-secondary-fixed opacity-40 blur-3xl -z-10 mix-blend-multiply"></div>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 max-w-screen-xl mx-auto docked full-width top-0 bg-[#f7f9fb] shadow-none sticky z-40 transition-all duration-300">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full primary-gradient flex items-center justify-center shadow-[0_12px_32px_rgba(25,28,30,0.06)]">
+<span class="material-symbols-outlined text-on-primary text-xl" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-extrabold tracking-tight text-2xl text-[#4648d4]">QuizApp</h1>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 bg-surface-container-lowest px-8 py-3 rounded-full shadow-[0_12px_32px_rgba(25,28,30,0.06)] border border-outline-variant/15">
+<a class="text-[#4648d4] font-bold font-headline hover:bg-slate-100 transition-colors px-4 py-2 rounded-full" href="#">Oyna</a>
+<a class="text-slate-500 font-headline hover:bg-slate-100 transition-colors px-4 py-2 rounded-full" href="#">Sıralama</a>
+<a class="text-slate-500 font-headline hover:bg-slate-100 transition-colors px-4 py-2 rounded-full" href="#">Profil</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="w-12 h-12 rounded-full flex items-center justify-center text-[#4648d4] hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="history">history</span>
+</button>
+<button class="w-12 h-12 rounded-full flex items-center justify-center text-[#4648d4] hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="leaderboard">leaderboard</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-screen-xl mx-auto px-6 pt-8 pb-24 lg:pt-16">
+<!-- Hero Section -->
+<div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+<div class="lg:col-span-7 space-y-10 relative z-10">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-highest border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.06)] w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body text-sm font-semibold tracking-wide text-on-surface-variant uppercase">Yeni Sezon Başladı</span>
+</div>
+<h2 class="font-display text-5xl md:text-6xl lg:text-7xl font-black text-on-surface leading-tight tracking-tight">
+                        Bilgini <span class="text-primary">Test Et</span>, Sınırları Zorla.
+                    </h2>
+<p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                        Binlerce soru arasından seçilmiş kategorilerle hem eğlen hem öğren. Zirveye tırmanmaya hazır mısın?
+                    </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 items-center">
+<button class="primary-gradient text-on-primary font-display font-bold text-xl px-12 py-5 rounded-xl shadow-[0_12px_32px_rgba(70,72,212,0.3)] hover:scale-[1.02] active:scale-95 transition-all duration-300 w-full sm:w-auto flex items-center justify-center gap-3">
+<span>Quiz'e Başla</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-secondary-container text-on-secondary-container font-display font-semibold text-lg px-8 py-5 rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 w-full sm:w-auto flex items-center justify-center gap-3 border border-outline-variant/15">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Kategoriler</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<!-- Decorative Image/Illustration -->
+<div class="relative w-full aspect-[4/5] rounded-[3rem] overflow-hidden shadow-[0_12px_32px_rgba(25,28,30,0.06)] border border-outline-variant/15 group">
+<img alt="Genç öğrenciler aydınlık bir ortamda neşeyle çalışıp fikir alışverişi yapıyor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Group of young diverse students actively engaged in a bright modern study room laughing and discussing ideas together" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD02-P1UMxwQC9Oe4Q0grM364fRiVh7cfBa_6adNLE-pSJTh2259D6teyPgrIuDLS1B86biUvM_5rEB7K4f6bvwrgHv-bFq7JPsaAWt2eyQcjLu9FTpzqgbfhVCtlbtfS65E6uzsTa-p3vAAXV1U0wHk3ytWHIwRz5lleiuOCRLo_o_H5qwxhCDX6ik3eVMKUa-GsiDEQV0557ViDGnDuU8AkHuqBoNT0v9fWITDJkLQDg-2EWzaBIsHyaQyTv9wR9hHuVUeYSAiOY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent mix-blend-multiply"></div>
+</div>
+<!-- Floating Stats Card -->
+<div class="absolute -bottom-8 -left-8 md:bottom-12 md:-left-16 glass-panel p-6 rounded-[2rem] border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.12)] z-20 flex items-center gap-5 w-64">
+<div class="w-14 h-14 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="emoji_events" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<div>
+<p class="font-body text-xs text-on-surface-variant font-medium uppercase tracking-wider">En Yüksek Skor</p>
+<p class="font-display text-2xl font-black text-on-surface tracking-tight">4,850 <span class="text-primary text-lg">Puan</span></p>
+</div>
+</div>
+<!-- Floating Streak Card -->
+<div class="absolute -top-6 -right-6 md:top-8 md:-right-12 glass-panel px-6 py-4 rounded-full border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.08)] z-20 flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-display font-bold text-on-surface text-lg">7 Günlük Seri</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Categories -->
+<section class="mt-24 space-y-8">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-display text-3xl font-extrabold text-on-surface tracking-tight">Günün Seçimleri</h3>
+<p class="font-body text-on-surface-variant mt-2">Sana özel hazırlanmış quiz koleksiyonları</p>
+</div>
+<button class="text-primary font-semibold font-body hover:bg-surface-container-high px-4 py-2 rounded-full transition-colors hidden sm:block">Tümünü Gör</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Bento Item 1 (Large) -->
+<div class="md:col-span-2 bg-surface-container-low rounded-[2rem] p-8 border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.04)] relative overflow-hidden group cursor-pointer hover:shadow-[0_12px_32px_rgba(70,72,212,0.1)] transition-all duration-500">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700"></div>
+<div class="relative z-10 flex flex-col h-full justify-between gap-8">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container-highest text-on-surface font-body text-sm font-semibold px-4 py-1.5 rounded-full border border-outline-variant/20">Tarih</span>
+<span class="material-symbols-outlined text-on-surface-variant bg-surface p-2 rounded-full" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<div>
+<h4 class="font-display text-3xl font-bold text-on-surface mb-2">Antik Uygarlıklar</h4>
+<p class="font-body text-on-surface-variant max-w-sm mb-6">Mısır'dan Sümerler'e geçmişin izlerini takip et.</p>
+<div class="flex items-center gap-4 text-sm font-body text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="help">help</span> 20 Soru</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 10 Dk</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Item 2 -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.04)] relative overflow-hidden group cursor-pointer hover:shadow-[0_12px_32px_rgba(70,72,212,0.1)] transition-all duration-500 flex flex-col h-full justify-between gap-6">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container-highest text-on-surface font-body text-sm font-semibold px-4 py-1.5 rounded-full border border-outline-variant/20">Bilim</span>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+</div>
+<div>
+<h4 class="font-display text-2xl font-bold text-on-surface mb-2">Uzay Macerası</h4>
+<p class="font-body text-on-surface-variant text-sm mb-4">Gezegenler ve ötesi.</p>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mb-1 overflow-hidden">
+<div class="bg-primary h-2 rounded-full w-[45%]"></div>
+</div>
+<p class="text-xs font-body text-right text-on-surface-variant">%45 Tamamlandı</p>
+</div>
+</div>
+<!-- Bento Item 3 -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.04)] relative overflow-hidden group cursor-pointer hover:shadow-[0_12px_32px_rgba(70,72,212,0.1)] transition-all duration-500 flex flex-col h-full justify-between gap-6">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container-highest text-on-surface font-body text-sm font-semibold px-4 py-1.5 rounded-full border border-outline-variant/20">Sanat</span>
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+</div>
+<div>
+<h4 class="font-display text-2xl font-bold text-on-surface mb-2">Rönesans Dönemi</h4>
+<div class="flex items-center gap-3 text-sm font-body text-on-surface-variant mt-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span> Yeni</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span>15 Soru</span>
+</div>
+</div>
+</div>
+<!-- Bento Item 4 (Large) -->
+<div class="md:col-span-2 bg-surface-container-highest rounded-[2rem] p-8 border border-outline-variant/15 shadow-[0_12px_32px_rgba(25,28,30,0.06)] relative overflow-hidden group cursor-pointer hover:shadow-[0_12px_32px_rgba(70,72,212,0.1)] transition-all duration-500 flex flex-col sm:flex-row items-center gap-8">
+<div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="military_tech" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div class="flex-1 text-center sm:text-left">
+<h4 class="font-display text-2xl font-bold text-on-surface mb-2">Haftalık Meydan Okuma</h4>
+<p class="font-body text-on-surface-variant mb-4">Her hafta yenilenen zorlu sorularla rozetleri topla ve sıralamada yüksel.</p>
+<button class="bg-surface-container-lowest text-primary font-semibold font-body px-6 py-2 rounded-full border border-outline-variant/30 hover:bg-surface transition-colors shadow-sm">Meydan Oku</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pb-8 pt-4 px-6 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl no-border shadow-2xl">
+<a class="flex flex-col items-center justify-center bg-[#4648d4] text-white rounded-full aspect-square p-3 hover:scale-110 active:scale-95 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="play_circle" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="font-['Plus_Jakarta_Sans'] font-semibold text-xs mt-1">Oyna</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-3 hover:text-[#4648d4] hover:scale-110 active:scale-95 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="emoji_events">emoji_events</span>
+<span class="font-['Plus_Jakarta_Sans'] font-semibold text-xs mt-1">Sıralama</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-3 hover:text-[#4648d4] hover:scale-110 active:scale-95 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-semibold text-xs mt-1">Profil</span>
+</a>
+</nav>
+</body></html>

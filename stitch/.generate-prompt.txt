@@ -1,0 +1,315 @@
+# Basit Quiz Uygulaması — Ürün Gereksinimleri Dokümanı
+
+## 1. Genel Bakış
+
+Bu proje, kullanıcıların 5 adet çoktan seçmeli soru aracılığıyla kendilerini test edebileceği interaktif bir quiz web uygulamasıdır. Uygulama tek sayfa SPA (Single Page Application) olarak Vite + React ile geliştirilecektir. Hedef kitle genel kullanıcılar olup, Türkçe arayüz ile kolay ve hızlı bir deneyim sunmayı hedefler. Herhangi bir backend veya veritabanı gerektirmez; tüm veri client-side olarak yönetilir.
+
+## 2. Hedefler
+
+- Kullanıcıların 5 soruluk bir quiz'i başlatması ve tamamlaması
+- Her soru için 4 şık sunulması ve tek seçim yapılabilmesi
+- Doğru/yanlış cevapların anlık takibi
+- Quiz sonunda toplam skorun (doğru sayısı / 5) ve yüzdelik başarının gösterilmesi
+- Sonuç ekranında kullanıcının hangi soruları doğru/yanlış yanıtladığının özeti
+- Tekrar quiz yapma imkanı
+- Mobil uyumlu (responsive) tasarım — 320px'den 1920px'e kadar
+- İlk yükleme süresi < 2 saniye hedefi
+- Sade, erişilebilir ve hızlı bir deneyim
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18.2 (TypeScript)
+- **Build Tool:** Vite 5.x
+- **Styling:** CSS Modules (scoped stiller, no Tailwind dependency)
+- **State Management:** React useState + useReducer (yerel state, context yok)
+- **Storage:** localStorage — kullanıcının en yüksek skorunu kaydetmek için
+- **Routing:** React Router DOM v6 (tek sayfa, ancak URL state için)
+- **Icons:** Lucide React ( гер icons değil, SVG tabanlı)
+- **Language:** TypeScript (strict mode)
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Quiz Başlatma
+- Ana sayfada "Quiz Başlat" butonu bulunur
+- Quiz başladığında ilk soru gösterilir, geri sayım/süre yok
+- Her ekranda bir soru ve 4 şık butonu sunulur
+- Kullanıcı bir şık seçtiğinde o soru "cevaplandı" olarak işaretlenir
+- "Sonraki Soru" butonu aktif hale gelir (seçim yapılmadan disabled)
+- 5. soruda "Sonraki Soru" yerine "Quiz'i Bitir" butonu görünür
+
+### 4.2 Cevap Seçimi
+- Her şık tıklanabilir bir buton olarak sunulur
+- Bir soru için sadece tek seçim yapılabilir
+- Seçilen şık görsel olarak vurgulanır (primary color border + background)
+- Daha önce seçilen bir şık değiştirilebilir (aynı soru içinde)
+- Seçim yapılmadan "Sonraki Soru" butonu disabled kalır
+
+### 4.3 Soru ve Şıklar
+- 5 adet sabit soru uygulama içinde hardcoded olarak bulunur
+- Her sorunun bir "id", "text", "options" (4 adet) ve "correctAnswer" (0-3 index) alanı var
+- Sorular Türkçe sorulardır
+- Şıklar herbir soru için A, B, C, D harfleriyle etiketlenir
+
+### 4.4 Skorlama Mantığı
+- Her doğru cevap 1 puan, yanlış 0 puan
+- Toplam maksimum skor: 5
+- Oran: (doğru_sayısı / 5) * 100 = % cinsinden başarı
+- Sonuç eşikleri:
+  - %80-100: "Çok İyi!" (5 üzerinden 4-5 doğru)
+  - %40-79: "Fena Değil" (5 üzerinden 2-3 doğru)
+  - %0-39: "Tekrar Dene" (5 üzerinden 0-1 doğru)
+
+### 4.5 Sonuç Ekranı
+- Toplam doğru sayısı (X / 5) gösterilir
+- Yüzdelik başarı oranı (%) gösterilir
+- Performans mesajı gösterilir (yukarıdaki eşiklere göre)
+- Hangi soruların doğru/yanlış olduğunun listesi (sorulardan alıntı + seçilen şık + doğru şık)
+- "Tekrar Quiz Yap" butonu — kullanıcıyı başa sarar
+- localStorage'da en yüksek skor varsa "En Yüksek Skor: X/5" gösterilir
+
+### 4.6 İlerleme Göstergesi
+- Quiz ekranında üst kısımda "Soru X/5" şeklinde ilerleme çubuğu (progress bar) bulunur
+- Progress bar görsel olarak doluluk oranını yansıtır
+
+### 4.7 Ses Efektleri (Opsiyonel)
+- Cevap seçimi: kısa bir "tık" sesi (Web Audio API, no external files)
+- Quiz bitişi: bir "bitiş" sesi
+- Mute toggle butonu sağ üst köşede
+
+### 4.8 Yüksek Skor Kaydı
+- localStorage key: "quiz_high_score"
+- Sadece en yüksek skor kaydedilir
+- Yeni skor eski skordan yüksekse güncellenir
+- Uygulama ilk açıldığında bu değer okunur
+
+### 4.9 Hata Durumları
+- localStorage erişilemezse: yüksek skor özelliği pasif, uygulama devam eder
+- Geçersiz route: /redirect-to-home ile ana sayfaya yönlendir
+- Tüm butonlar keyboard ile erişilebilir (Tab + Enter)
+
+## 5. Veri Modeli
+
+### Entity: Question
+```typescript
+interface Question {
+  id: number;           // 1-5 arası
+  text: string;         // Soru metni
+  options: string[];    // 4 şık, sırasıyla A,B,C,D
+  correctAnswer: number; // 0-3 arası index
+}
+```
+
+### Entity: QuizState
+```typescript
+interface QuizState {
+  currentQuestionIndex: number; // 0-4 arası
+  answers: (number | null)[];  // Her soru için seçilen şık index (null = cevaplanmadı)
+  isComplete: boolean;
+  score: number;
+}
+```
+
+### Entity: HighScore (localStorage)
+```typescript
+interface HighScore {
+  score: number;       // 0-5 arası
+  percentage: number;   // 0-100 arası
+  date: string;         // ISO date string
+}
+```
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System
+
+#### Aesthetic: Playful
+- Yumuşak köşeler, canlı renkler, kullanıcıyı motive eden tasarım
+- Yarı-flat/yarı-organic bir görünüm
+
+#### Renk Paleti
+- Primary: #6366F1 (Indigo — butonlar, vurgular)
+- Secondary: #EC4899 (Pink — aksanlar, ikincil butonlar)
+- Background: #F8FAFC (Açık gri-beyaz)
+- Surface: #FFFFFF (Kartlar, yüzeyler)
+- Text Primary: #1E293B (Koyu lacivert)
+- Text Secondary: #64748B (Gri)
+- Border: #E2E8F0 (Açık gri çizgiler)
+- Success: #10B981 (Yeşil — doğru cevap)
+- Error: #EF4444 (Kırmızı — yanlış cevap)
+- Warning: #F59E0B (Turuncu — orta performans)
+- Info: #3B82F6 (Mavi — bilgi mesajları)
+
+#### Tipografi
+- Heading Font: "Nunito" (Google Fonts) — yumuşak, friendly
+- Body Font: "Inter" (Google Fonts) — temiz, okunabilir
+- Heading sizes: 32px (h1), 24px (h2), 18px (h3)
+- Body size: 16px default, 14px küçük metinler
+
+#### Icon Library
+- Lucide React — consistent SVG icons
+- Kullanılan iconlar: Play, CheckCircle, XCircle, RotateCcw, Volume2, VolumeX, ChevronRight, ChevronLeft
+
+### 6.2 Spacing & Components
+
+#### Spacing Scale
+- 4px: micro (icon padding)
+- 8px: tight (iç padding küçük)
+- 16px: default (card padding, element gap)
+- 24px: relaxed (section gap)
+- 32px: spacious (ekran kenar boşlukları)
+- 48px: large (between major sections)
+
+#### Border Radius
+- Small (buton, input): 8px
+- Medium (kart): 16px
+- Large (modal, container): 24px
+- Full (circle, avatar): 9999px
+
+#### Shadows
+- Card shadow: 0 4px 12px rgba(0,0,0,0.08)
+- Hover shadow: 0 8px 24px rgba(0,0,0,0.12)
+- Button shadow: 0 2px 8px rgba(99,102,241,0.3)
+
+#### Components
+
+**OptionButton:**
+- Default: beyaz bg, #E2E8F0 border, siyah metin
+- Hover: hafif primary tint (#EEF2FF bg)
+- Selected: #6366F1 border (2px), #EEF2FF bg, check icon
+- Correct: #10B981 border, #D1FAE5 bg (sonuç ekranında)
+- Incorrect: #EF4444 border, #FEE2E2 bg (sonuç ekranında)
+- Disabled: %50 opacity
+
+**PrimaryButton:**
+- Default: #6366F1 bg, beyaz metin, 8px radius
+- Hover: #4F46E5 bg, shadow artışı
+- Active: #4338CA bg
+- Disabled: %50 opacity, cursor not-allowed
+
+**ProgressBar:**
+- Container: #E2E8F0 bg, 8px radius, 8px height
+- Fill: #6366F1 bg, smooth transition
+- 5 eşit segment (her soru için bir segment)
+
+**Card:**
+- Beyaz surface, 16px radius, card shadow
+- 24px padding
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme (LCP): < 1.5 saniye (Vite code splitting ile)
+- Soru geçişi: < 100ms (CSS transition, no re-render delay)
+- Bundle size hedefi: < 100KB gzipped
+- localStorage okuma/yazma: synchronous, minimal
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm interactive elementler: tabindex ve ARIA labels
+- Butonlar: aria-label ile alternatif metin
+- Progress bar: aria-valuenow, aria-valuemin, aria-valuemax
+- Focus state: 2px solid #6366F1 outline, 2px offset
+- Kontrast oranı: tüm metinler > 4.5:1
+- Touch hedefleri: minimum 44x44px
+- Screen reader: logical focus order, live regions for score updates
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+- Breakpoints: 480px (small), 768px (tablet), 1024px (desktop)
+
+### 7.4 Test Edilebilirlik
+- window.app state objesi ile internal state'e erişim
+- Debug modu: localStorage clear fonksiyonu
+
+## 8. Proje Yapısı
+
+```
+src/
+├── components/
+│   ├── OptionButton.tsx
+│   ├── OptionButton.module.css
+│   ├── PrimaryButton.tsx
+│   ├── PrimaryButton.module.css
+│   ├── ProgressBar.tsx
+│   ├── ProgressBar.module.css
+│   ├── ResultCard.tsx
+│   └── ResultCard.module.css
+├── screens/
+│   ├── HomeScreen.tsx
+│   ├── HomeScreen.module.css
+│   ├── QuizScreen.tsx
+│   ├── QuizScreen.module.css
+│   └── ResultScreen.tsx
+│   └── ResultScreen.module.css
+├── data/
+│   └── questions.ts        # 5 sabit soru
+├── hooks/
+│   └── useQuiz.ts         # useReducer tabanlı quiz hook
+├── types/
+│   └── quiz.ts            # TypeScript interface'leri
+├── utils/
+│   ├── localStorage.ts    # Yüksek skor yardımcıları
+│   └── audio.ts           # Ses efekti yardımcıları
+├── App.tsx
+├── App.css
+└── main.tsx
+```
+
+## 9. Window State (testing/dogfood)
+
+```typescript
+window.app = {
+  state: 'idle', // 'idle' | 'loading' | 'quiz' | 'result'
+  score: 0,
+  highScore: null,
+  currentQuestion: 0,
+  answers: [],
+}
+```
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | Landing | Quiz başlatma ekranı, yüksek skor gösterimi, başla butonu |
+| 2 | Quiz Ekranı | Game | Soru, 4 şık, ilerleme çubuğu, sonraki/bitir butonu |
+| 3 | Sonuç Ekranı | Result | Skor özeti, performans mesajı, detaylı cevap özeti, tekrar butonu |
+
+## 11. Soru Havuzu (5 Soru)
+
+### Soru 1
+Türkiye'nin başkenti hangi şehirdir?
+A) İstanbul  B) Ankara  C) İzmir  D) Bursa
+Doğru: B (Ankara)
+
+### Soru 2
+Dünyanın en büyük okyanusu hangisidir?
+A) Atlas Okyanusu  B) Hint Okyanusu  C) Büyük Okyanus (Pasifik)  D) Kuzey Buz Denizi
+Doğru: C
+
+### Soru 3
+Hangisi bir programlama dilidir?
+A) HTML  B) CSS  C) JavaScript  D) HTTP
+Doğru: C
+
+### Soru 4
+Bir gün kaç saatir?
+A) 12 saat  B) 20 saat  C) 24 saat  D) 36 saat
+Doğru: C
+
+### Soru 5
+Türkiye kaç kıtada yer alır?
+A) 1  B) 2  C) 3  D) 4
+Doğru: B (Asya ve Avrupa)
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.
